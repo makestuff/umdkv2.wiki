@@ -85,8 +85,6 @@ Next, with J2 populated, verify that the output of REG1.2 is not significantly l
 All correct? Great! Next we'll start loading the firmware and testing the LX9 board.
 
 ### STEP 4: LX9 Hardware Tests
-If you're in **Group B**, you can skip to [Step 5](#step-5-the-moment-of-truth).
-
 First, check that the USB cable is unplugged, the bridge board is disconnected and that the jumper settings are correct (J4 in USB mode, J2 populated):
 <p align="center"><img src="http://i.imgur.com/2CsK4V7.jpg"/></p>
 Now, tail the system log:
