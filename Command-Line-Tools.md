@@ -105,7 +105,7 @@ $
 ```
 The first column gives you a timestamp, which just counts up the number of 48MHz clock-cycles. The second column gives you a `C` for a CPU access or a `D` for a DMA access. The third column is `RD` for a read, `WB` for a 16-bit write, `WH` for an odd-address byte-write, or `WL` for an even-address byte-write. The fourth column is the address being read from or written to, and the fifth column is the data value read or written.
 
-The trace above is from the first few instructions of the `flashtest.bin` file used in the testing process (the code is on the [Internals page](/makestuff/umdkv2/wiki/Internals#spi-controller). It assembles like this:
+The trace above is from the first few instructions of the `flashtest.bin` file used in the testing process (the code is on the [Internals page](/makestuff/umdkv2/wiki/Internals#spi-controller)). It assembles like this:
 ```
 0000 0000 0000 	    dc.l     0x000000  /* Initial SSP */
 0004 0000 0008 	    dc.l     0x000008  /* Initial PC */
