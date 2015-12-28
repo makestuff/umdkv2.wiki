@@ -347,7 +347,7 @@ Now plug your UMDK cart into your MegaDrive, again making sure you have the corr
 <p align="center"><img src="https://cdn.hackaday.io/images/6178951403040455187.jpg"/></p>
 When you turn on your MegaDrive, it will be held in reset by the (uninitialised) FPGA, so you'll see a blank screen. We can now run some basic tests to verify that the MegaDrive can access the UMDK cart correctly.
 
-First, a basic signal test:
+<a name="basic-signal-test"></a>First, a basic signal test:
 ```console
 $ flcli -v 1d50:602b -p J:A7A0A3A1:${HOME}/umdkv2-bin/fpga-test.xsvf
 Attempting to open connection to FPGALink device 1d50:602b...
