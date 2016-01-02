@@ -421,7 +421,7 @@ $
 ```
 Armed with this information, the differences between your result.txt and the expected.txt should give you some hints as to what's wrong. It's likely to be a solder bridge between two pins, or a dry solder-joint somewhere. If you have trouble making deductions from the trace logs, run `bzip2 result.txt` to compress your file and upload it to DropBox or similar, and post a link to the forum asking for help.
 
-Next, a flash readback test:
+<a name="flash-readback-test"></a>Next, a flash readback test:
 ```console
 $ flcli -v 1d50:602b -p J:A7A0A3A1:${HOME}/umdkv2-bin/fpga-test.xsvf
 Attempting to open connection to FPGALink device 1d50:602b...
