@@ -513,7 +513,7 @@ You can also load a `.bin` game over USB using the `loader` utility:
 ```console
 loader -w sonic.bin:0 -x 2
 ```
-When connected to your PC via USB, the debugger tools I demonstrated in the videos should also work. For example, you can build a debug version of the menu program like this:
+<a name="build-debug-menu"></a>When connected to your PC via USB, the debugger tools I demonstrated in the videos should also work. For example, you can build a debug version of the menu program like this:
 ```console
 cd ${HOME}
 mkdir 20151220
