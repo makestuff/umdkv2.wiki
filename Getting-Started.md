@@ -50,18 +50,14 @@ Finally, reboot your computer to force your changes to take effect.
 For x86:
 ```console
 cd ${HOME}
-wget -q https://dl.dropboxusercontent.com/u/80983693/umdkv2/umdk-lx86-20151220.tar.gz
-tar zxf umdk-lx86-20151220.tar.gz
-wget -q https://dl.dropboxusercontent.com/u/80983693/umdkv2/xtools-lx86-20151220.tar.gz
-tar zxf xtools-lx86-20151220.tar.gz
+wget -qO- http://tiny.cc/umdk-lx86-20151220 | tar zxf -
+wget -qO- http://tiny.cc/xtools-lx86-20151220 | tar zxf -
 ```
 And for x64:
 ```console
 cd ${HOME}
-wget -q https://dl.dropboxusercontent.com/u/80983693/umdkv2/umdk-lx64-20151220.tar.gz
-tar zxf umdk-lx64-20151220.tar.gz
-wget -q https://dl.dropboxusercontent.com/u/80983693/umdkv2/xtools-lx64-20151220.tar.gz
-tar zxf xtools-lx64-20151220.tar.gz
+wget -qO- http://tiny.cc/umdk-lx64-20151220 | tar zxf -
+wget -qO- http://tiny.cc/xtools-lx64-20151220 | tar zxf -
 ```
 This will create two directories:
 * The `umdkv2-bin` directory contains the UMDK tools
@@ -353,8 +349,7 @@ $ flcli -v 1d50:602b -p J:A7A0A3A1:${HOME}/umdkv2-bin/fpga-test.xsvf
 Attempting to open connection to FPGALink device 1d50:602b...
 Connected to FPGALink device 1d50:602b (firmwareID: 0xFFFF, firmwareVersion: 0x20140311)
 Programming device...
-$ wget -q https://dl.dropboxusercontent.com/u/80983693/umdkv2/sigtest.bin.bz2
-$ bunzip2 sigtest.bin.bz2
+$ wget -qO- http://tiny.cc/umdk-sigtest | bunzip2 > sigtest.bin
 $ loader -w sigtest.bin:0 -x 2 -t trace.bin:2048
 UMDKv2 Loader Copyright (C) 2014 Chris McClelland
 
@@ -374,8 +369,7 @@ $
 ```
 The resulting MD5 should be **d5a670db486de8597e214c6849fdfacb**. If you get something else, then fetch the *expected* trace output and compare it with yours:
 ```console
-$ wget -q https://dl.dropboxusercontent.com/u/80983693/umdkv2/expected.txt.bz2
-$ bnzip2 expected.txt.bz2
+$ wget -qO- http://tiny.cc/umdk-expected | bunzip2 > expected.txt
 $ diff expected.txt result.txt | less
 ```
 This should help you determine what happened.
@@ -427,7 +421,7 @@ $ flcli -v 1d50:602b -p J:A7A0A3A1:${HOME}/umdkv2-bin/fpga-test.xsvf
 Attempting to open connection to FPGALink device 1d50:602b...
 Connected to FPGALink device 1d50:602b (firmwareID: 0xFFFF, firmwareVersion: 0x20140311)
 Programming device...
-$ wget -q https://dl.dropboxusercontent.com/u/80983693/umdkv2/flashtest.bin
+$ wget -qO flashtest.bin http://tiny.cc/umdk-flashtest
 $ loader -w flashtest.bin:0 -x 2
 UMDKv2 Loader Copyright (C) 2014 Chris McClelland
 
