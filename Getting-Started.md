@@ -73,16 +73,24 @@ You will probably want to add that line to your profile (e.g add it to `${HOME}/
 If you're in **Group B**, you can skip forward to [Step 7](#step-7-boot-menu-program).
 
 With no jumpers populated, connect the LX9 board to one of your computer's USB sockets, and using your multimeter, verify that the voltage on J4's top pin is close to 5.0V. You can use the row of GNDs at the bottom as a reference point:
+
 <p align="center"><img src="http://i.imgur.com/1TriXJb.jpg"/></p>
+
 Next, with J4 set to USB (i.e a jumper shorting the top two pins on J4), verify that the output of REG3.3 is not significantly less than 3.3V (sorry, crappy photo):
+
 <p align="center"><img src="http://i.imgur.com/lYRSCAw.jpg"/></p>
+
 Next, with J2 populated, verify that the output of REG1.2 is not significantly less than 1.2V:
+
 <p align="center"><img src="http://i.imgur.com/x5NeIWu.jpg"/></p>
+
 All correct? Great! Next we'll start loading the firmware and testing the LX9 board.
 
 ### STEP 4: LX9 Hardware Tests
 First, check that the USB cable is unplugged, the bridge board is disconnected and that the jumper settings are correct (J4 in USB mode, J2 populated):
+
 <p align="center"><img src="http://i.imgur.com/2CsK4V7.jpg"/></p>
+
 Now, tail the system log:
 ```console
 $ sudo tail -f /var/log/messages
@@ -116,7 +124,9 @@ Connected to FPGALink device 1d50:602b (firmwareID: 0xFFFF, firmwareVersion: 0x2
 $
 ```
 Now, *leaving the USB cable connected*, add a jumper to J1:
+
 <p align="center"><img src="http://i.imgur.com/9sTmNQE.jpg"/></p>
+
 Now load the FPGALink firmware into the FX2's EEPROM:
 ```console
 $ flcli -v 1d50:602b --eeprom=std
@@ -285,7 +295,9 @@ If you've got this far, congratulations. Your LX9 board has passed all the basic
 
 ### Step 5: Basic MegaDrive Tests
 Start with the jumper configuration we ended up with in step 4:
+
 <p align="center"><img src="http://i.imgur.com/9sTmNQE.jpg"/></p>
+
 Now use `spi-talk.xsvf` to write 512KiB of random data to the FPGA's flash again like we did in the middle of step 4 (we'll be reading it back and verifying later).
 ```console
 $ cd ${HOME}
@@ -336,11 +348,15 @@ Writing 0x00080000 bytes to address 0x00000000...
 $ 
 ```
 Now, disconnect the USB cable and *carefully* attach the bridge-board, ensuring you have the correct orientation. Then move the jumper at J4 to select EXT mode, and populate J3. Your boards should now look like this:
+
 <p align="center"><img src="http://i.imgur.com/LvXxUjZ.jpg"/></p>
+
 In this configuration, the LX9 is configured to get its 5V power from the MegaDrive, and to supply 3.3V power from REG3.3 to the bridge-board.
 
 Now plug your UMDK cart into your MegaDrive, again making sure you have the correct orientation. It's safest to actually put the cart into a standard-sized game-cart enclosure - you'll need to use a file to cut a thin slot in the top of the plastic enclosure for this. If you don't care about the enclosure, just make sure you have the cartridge's orientation correct - from the front of the MegaDrive, you should see the FPGA, but the SD-Card slot should not be visible:
+
 <p align="center"><img src="https://cdn.hackaday.io/images/6178951403040455187.jpg"/></p>
+
 When you turn on your MegaDrive, it will be held in reset by the (uninitialised) FPGA, so you'll see a blank screen. We can now run some basic tests to verify that the MegaDrive can access the UMDK cart correctly.
 
 <a name="basic-signal-test"></a>First, a basic signal test:
@@ -498,9 +514,13 @@ $
 
 ### Step 7: Boot Menu Program
 If you're in **Group B** and have skipped forward, you will probably need to connect the LX9 board to the UMDK bridge-board, and plug the pair into your MegaDrive for the first time. First, *carefully* attach the bridge-board, ensuring you have the correct orientation and jumper configuration as shown below:
+
 <p align="center"><img src="http://i.imgur.com/LvXxUjZ.jpg"/></p>
+
 Now plug your UMDK cart into your MegaDrive, again making sure you have the correct orientation. It's safest to actually put the cart into a standard-sized game-cart enclosure - you'll need to use a file to cut a thin slot in the top of the plastic enclosure for this. If you don't care about the enclosure, just make sure you have the cartridge's orientation correct - from the front of the MegaDrive, you should see the FPGA, but the SD-Card slot should not be visible:
+
 <p align="center"><img src="https://cdn.hackaday.io/images/6178951403040455187.jpg"/></p>
+
 When you power up the MegaDrive, you should see "MakeStuff USB MegaDrive Devkit v2" on the screen. Plug in a FAT32-formatted SD-Card (2GB or smaller) with a bunch of `.bin` game images, and you should be able to use controller 1 to select and play one of them.
 
 You can also load a `.bin` game over USB using the `loader` utility:
@@ -537,5 +557,7 @@ $ cd ${HOME}/20151220/makestuff/hdlmake/apps/makestuff/umdkv2/m68k/menu
 $ ../../scripts/ddd.sh 8000 menu.elf
 ```
 ...whereupon DDD should startup, awaiting your instructions:
+
 <p align="center"><img src="http://i.imgur.com/F0kSWab.png"/></p>
+
 Happy hacking!
